@@ -7,7 +7,9 @@ client = ollama.Client()
 def chat(conversation):
     response = client.chat(
         model=MODEL_NAME,
-        messages=conversation
+        messages=conversation,
+        stream=True
     )
-    return response
+    for chunk in response:
+            yield chunk
     

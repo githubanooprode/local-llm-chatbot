@@ -1,26 +1,26 @@
 # Local LLM Chatbot
 
-A simple command-line chatbot built with **Python**, **Ollama**, and the **Qwen3:4B** Large Language Model.
+A command-line AI chatbot built with **Python**, **Ollama**, and the **Qwen3:4B** Large Language Model.
 
-This project is part of my AI Engineering learning journey, where I build AI applications from scratch while understanding the underlying architecture instead of only using frameworks.
+This project is part of my AI Engineering learning journey, where I build AI applications from scratch while understanding the underlying architecture instead of relying solely on frameworks.
 
 ---
 
-## Features
+# Features
 
 - Local LLM using Ollama
 - Qwen3:4B model
 - Interactive command-line chatbot
 - Conversation memory
 - Configurable system prompts
+- Streaming responses
 - Modular project architecture
 - Centralized configuration
-- Graceful exit command
 - Runs completely offline
 
 ---
 
-## Tech Stack
+# Tech Stack
 
 - Python 3.x
 - Ollama
@@ -30,36 +30,39 @@ This project is part of my AI Engineering learning journey, where I build AI app
 
 ---
 
-## Project Architecture
+# Project Architecture
 
 ```
-User
-  │
-  ▼
-Python Application (app.py)
-  │
-  ▼
-Conversation Manager
-  │
-  ▼
-chatbot.py
-  │
-  ▼
-Ollama Python SDK
-  │
-  ▼
-Ollama Runtime
-  │
-  ▼
-Qwen3:4B
-  │
-  ▼
-Assistant Response
+                 User
+                   │
+                   ▼
+               app.py
+                   │
+                   ▼
+        Conversation Manager
+                   │
+                   ▼
+             chatbot.py
+                   │
+                   ▼
+          Ollama Python SDK
+                   │
+                   ▼
+            Ollama Runtime
+                   │
+                   ▼
+               Qwen3:4B
+                   │
+                   ▼
+        Streaming Response
+                   │
+                   ▼
+          Conversation Memory
 ```
 
 ---
 
-## Project Structure
+# Project Structure
 
 ```
 local-llm-chatbot/
@@ -73,46 +76,46 @@ local-llm-chatbot/
 └── venv/
 ```
 
-> The project architecture will continue to evolve as new AI engineering concepts are introduced.
+> The architecture will continue to evolve as new AI engineering concepts are introduced.
 
 ---
 
-## Installation
+# Installation
 
-### Clone the repository
+## Clone the repository
 
 ```bash
 git clone https://github.com/githubanooprode/local-llm-chatbot.git
 cd local-llm-chatbot
 ```
 
-### Create a virtual environment
+## Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-### Activate the virtual environment
+## Activate the virtual environment
 
-Windows PowerShell
+### Windows PowerShell
 
 ```powershell
 venv\Scripts\activate
 ```
 
-### Install dependencies
+## Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Install Ollama
+## Install Ollama
 
 Download and install Ollama:
 
 https://ollama.com
 
-Pull the Qwen model:
+Pull the model:
 
 ```bash
 ollama pull qwen3:4b
@@ -120,7 +123,7 @@ ollama pull qwen3:4b
 
 ---
 
-## Run
+# Run
 
 ```bash
 python app.py
@@ -128,13 +131,13 @@ python app.py
 
 ---
 
-## Example
+# Example
 
 ```
 Enter your question:
 Hello
 
-Hello! How can I help you?
+Hello! How can I help you today?
 
 Enter your question:
 My name is Anoop.
@@ -149,28 +152,44 @@ Your name is Anoop.
 
 ---
 
-## Version History
+# Version History
 
-### v0.4.0
+## v0.5.0
+
+- Added real-time streaming responses
+- Implemented Python generators (`yield`)
+- Introduced Producer-Consumer architecture
+- Preserved conversation memory while streaming
+- Improved chatbot responsiveness
+
+---
+
+## v0.4.0
 
 - Added configurable system prompts
 - Introduced centralized configuration using `config.py`
-- Chatbot personality can now be customized without modifying application logic
 - Learned prompt engineering fundamentals
+- Chatbot personality can now be customized without modifying application logic
 
-### v0.3.0
+---
+
+## v0.3.0
 
 - Refactored project into modular architecture
 - Introduced `chatbot.py`
 - Separated application logic from LLM communication
 
-### v0.2.0
+---
+
+## v0.2.0
 
 - Added conversation memory
 - Chat history support
 - ChatGPT-style context handling
 
-### v0.1.0
+---
+
+## v0.1.0
 
 - Initial local LLM chatbot
 - Interactive command-line interface
@@ -178,51 +197,147 @@ Your name is Anoop.
 
 ---
 
-## Concepts Learned
+# Concepts Learned
 
-- Python virtual environments
-- Python modules
+## Python
+
+- Virtual Environments
 - Functions
-- Configuration management
+- Modules
+- Imports
+- Lists
+- Dictionaries
+- Loops
+- Configuration Management
+- Python Generators (`yield`)
+
+## AI Engineering
+
 - Ollama Runtime
 - Ollama Python SDK
 - Chat API
-- Conversation memory
-- Context window
-- System prompts
-- Prompt engineering fundamentals
-- Separation of concerns
+- Conversation Memory
+- Context Window
+- System Prompts
+- Prompt Engineering
+- Streaming Responses
+- Producer-Consumer Pattern
+
+## Software Engineering
+
+- Separation of Concerns
+- Modular Architecture
 - Git
 - GitHub
-- Version control
+- Version Control
 
 ---
 
-## Roadmap
+# Roadmap
+
+## Phase 1 — Foundations ✅
 
 - [x] Local chatbot
 - [x] Conversation memory
 - [x] Modular architecture
 - [x] Configurable system prompts
-- [ ] Streaming responses
+
+---
+
+## Phase 2 — Better AI Applications 🚀
+
+- [x] Streaming responses
 - [ ] Persistent chat history
 - [ ] Multiple chat sessions
-- [ ] Tool calling
+
+---
+
+## Phase 3 — AI Agent
+
+- [ ] Tool Calling
+- [ ] Calculator Tool
+- [ ] File System Tool
+- [ ] Web Search Tool
+
+---
+
+## Phase 4 — Advanced AI
+
 - [ ] Retrieval-Augmented Generation (RAG)
-- [ ] FastAPI backend
-- [ ] React frontend
+- [ ] FastAPI Backend
+- [ ] React Frontend
 - [ ] LangChain
 - [ ] LangGraph
-- [ ] ROS2 integration
+
+---
+
+## Phase 5 — Robotics AI Assistant 🤖
+
+- [ ] ROS2 Integration
+- [ ] Gazebo Simulation
+- [ ] PX4 Integration
+- [ ] Vision Models
 - [ ] Robotics AI Assistant
 
 ---
 
-## Author
+# Lessons Learned
+
+## v0.5.0
+
+- Understood Python generators (`yield`)
+- Learned how streaming APIs work
+- Built a streaming chatbot
+- Preserved conversation memory during streaming
+- Understood the Producer-Consumer pattern
+
+---
+
+## v0.4.0
+
+- Understood System, User and Assistant roles
+- Learned Prompt Engineering fundamentals
+- Centralized configuration using `config.py`
+
+---
+
+## v0.3.0
+
+- Learned modular software architecture
+- Separated responsibilities across files
+
+---
+
+## v0.2.0
+
+- Learned how LLM conversation memory works
+
+---
+
+## v0.1.0
+
+- Built my first local LLM chatbot
+
+---
+
+# Future Vision
+
+The long-term goal of this project is to evolve from a simple command-line chatbot into a complete AI-powered Robotics Assistant capable of:
+
+- Understanding natural language instructions
+- Performing tool calling
+- Integrating with ROS2
+- Controlling simulated robots in Gazebo
+- Operating real robotic hardware
+- Serving as an intelligent robotics development assistant
+
+---
+
+# Author
 
 **Anoop Rode**
 
-Hardware Engineer | AI & Robotics Enthusiast
+Hardware Engineer | AI & Robotics Engineer
 
 GitHub:
 
@@ -230,6 +345,6 @@ https://github.com/githubanooprode
 
 ---
 
-## License
+# License
 
-This project is developed for educational and learning purposes as part of my AI Engineering journey.
+This project is developed for educational purposes as part of my AI Engineering learning journey.

@@ -1,12 +1,16 @@
 from chatbot import chat
 from config import SYSTEM_PROMPT
 
+
+assistant_response = ""
+
 #so basically conversation variable communicate user and model
 #discussion to chatbot.py and back to app.py.
 conversation = []
 
 #This is the system message which is sent to model to set the 
 #context of the conversation.
+
 conversation.append(
     {
     "role": "system", 
@@ -15,6 +19,7 @@ conversation.append(
 )
 
 while True:
+
     question = input("\nEnter your question? : ")
 
     if question == "exit":
@@ -36,17 +41,16 @@ while True:
 
 
     response = chat(conversation)
-
+    for chunk in response:
+        print(chunk.message.content, end="", flush=True)
+        assistant_response += chunk.message.content
 
 #Final response is stored in conversation variable to 
 #keep track of the whole conversation.
 
-
     conversation.append(
         {
         "role": "assistant", 
-        "content": response.message.content
+        "content": assistant_response
         }
     )
-
-    print (response.message.content)       
