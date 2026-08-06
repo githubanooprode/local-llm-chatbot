@@ -12,6 +12,9 @@ This project is part of my AI Engineering learning journey, where I build AI app
 - Qwen3:4B model
 - Interactive command-line chatbot
 - Conversation memory
+- Configurable system prompts
+- Modular project architecture
+- Centralized configuration
 - Graceful exit command
 - Runs completely offline
 
@@ -33,10 +36,13 @@ This project is part of my AI Engineering learning journey, where I build AI app
 User
   │
   ▼
-Python Application
+Python Application (app.py)
   │
   ▼
-Conversation Memory
+Conversation Manager
+  │
+  ▼
+chatbot.py
   │
   ▼
 Ollama Python SDK
@@ -48,7 +54,7 @@ Ollama Runtime
 Qwen3:4B
   │
   ▼
-Response
+Assistant Response
 ```
 
 ---
@@ -59,6 +65,7 @@ Response
 local-llm-chatbot/
 
 ├── app.py
+├── chatbot.py
 ├── config.py
 ├── README.md
 ├── requirements.txt
@@ -66,7 +73,7 @@ local-llm-chatbot/
 └── venv/
 ```
 
-> More modules will be added as the project grows.
+> The project architecture will continue to evolve as new AI engineering concepts are introduced.
 
 ---
 
@@ -85,7 +92,7 @@ cd local-llm-chatbot
 python -m venv venv
 ```
 
-### Activate
+### Activate the virtual environment
 
 Windows PowerShell
 
@@ -101,11 +108,11 @@ pip install -r requirements.txt
 
 ### Install Ollama
 
-Download and install Ollama from:
+Download and install Ollama:
 
 https://ollama.com
 
-Pull the model
+Pull the Qwen model:
 
 ```bash
 ollama pull qwen3:4b
@@ -144,28 +151,47 @@ Your name is Anoop.
 
 ## Version History
 
-### v0.1.0
+### v0.4.0
 
-- Local chatbot
-- Interactive loop
-- Exit command
+- Added configurable system prompts
+- Introduced centralized configuration using `config.py`
+- Chatbot personality can now be customized without modifying application logic
+- Learned prompt engineering fundamentals
+
+### v0.3.0
+
+- Refactored project into modular architecture
+- Introduced `chatbot.py`
+- Separated application logic from LLM communication
 
 ### v0.2.0
 
-- Conversation memory
+- Added conversation memory
 - Chat history support
 - ChatGPT-style context handling
+
+### v0.1.0
+
+- Initial local LLM chatbot
+- Interactive command-line interface
+- Exit command
 
 ---
 
 ## Concepts Learned
 
 - Python virtual environments
+- Python modules
+- Functions
+- Configuration management
 - Ollama Runtime
 - Ollama Python SDK
 - Chat API
 - Conversation memory
 - Context window
+- System prompts
+- Prompt engineering fundamentals
+- Separation of concerns
 - Git
 - GitHub
 - Version control
@@ -176,16 +202,18 @@ Your name is Anoop.
 
 - [x] Local chatbot
 - [x] Conversation memory
-- [ ] Modular architecture
-- [ ] System prompts
+- [x] Modular architecture
+- [x] Configurable system prompts
 - [ ] Streaming responses
+- [ ] Persistent chat history
+- [ ] Multiple chat sessions
 - [ ] Tool calling
+- [ ] Retrieval-Augmented Generation (RAG)
 - [ ] FastAPI backend
 - [ ] React frontend
-- [ ] RAG
 - [ ] LangChain
 - [ ] LangGraph
-- [ ] ROS2 Integration
+- [ ] ROS2 integration
 - [ ] Robotics AI Assistant
 
 ---
@@ -197,4 +225,11 @@ Your name is Anoop.
 Hardware Engineer | AI & Robotics Enthusiast
 
 GitHub:
+
 https://github.com/githubanooprode
+
+---
+
+## License
+
+This project is developed for educational and learning purposes as part of my AI Engineering journey.

@@ -1,11 +1,21 @@
 from chatbot import chat
+from config import SYSTEM_PROMPT
 
 #so basically conversation variable communicate user and model
 #discussion to chatbot.py and back to app.py.
 conversation = []
 
+#This is the system message which is sent to model to set the 
+#context of the conversation.
+conversation.append(
+    {
+    "role": "system", 
+    "content": SYSTEM_PROMPT
+    }
+)
+
 while True:
-    question = input("Enter your qustion?")
+    question = input("\nEnter your question? : ")
 
     if question == "exit":
         print("Goodbye!")
