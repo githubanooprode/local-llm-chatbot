@@ -154,6 +154,16 @@ Your name is Anoop.
 
 # Version History
 
+## v0.5.1
+
+- Fixed conversation memory bug: each assistant answer is now stored on its own (the response buffer is reset every turn)
+- `TEMPERATURE` from `config.py` is now passed to the model
+- `MAX_HISTORY` now trims old messages so the context window never overflows
+- Ignore empty input, accept `exit` or `quit`
+- Renamed `requirement.txt` → `requirements.txt` and saved it as UTF-8 so `pip install -r` works
+
+---
+
 ## v0.5.0
 
 - Added real-time streaming responses
@@ -210,6 +220,7 @@ Your name is Anoop.
 - Loops
 - Configuration Management
 - Python Generators (`yield`)
+- Debugging state bugs in loops
 
 ## AI Engineering
 
@@ -222,6 +233,8 @@ Your name is Anoop.
 - Prompt Engineering
 - Streaming Responses
 - Producer-Consumer Pattern
+- Context window management (history trimming)
+- Sampling temperature
 
 ## Software Engineering
 
