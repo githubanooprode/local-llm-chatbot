@@ -1,56 +1,42 @@
 from chatbot import chat
-from config import SYSTEM_PROMPT
+from config import SYSTEM_PROMPT, MAX_HISTORY
+
+# The conversation list carries the whole discussion between the user and
+# the model. It is sent to chatbot.py on every turn so the model "remembers"
+# earlier messages (conversation memory).
+conversation = [
+    # The system message sets the context and personality of the assistant.
+    {"role": "system", "content": SYSTEM_PROMPT}
+]
 
 
-assistant_response = ""
+def trim_history(messages, max_messages):
+    """Keep the system prompt plus the last `max_messages` messages so the
+    conversation never grows beyond the model's context window."""
+    system, rest = messages[:1], messages[1:]
+    return system + rest[-max_messages:]
 
-#so basically conversation variable communicate user and model
-#discussion to chatbot.py and back to app.py.
-conversation = []
-
-#This is the system message which is sent to model to set the 
-#context of the conversation.
-
-conversation.append(
-    {
-    "role": "system", 
-    "content": SYSTEM_PROMPT
-    }
-)
 
 while True:
+    question = input("\nEnter your question? : ").strip()
 
-    question = input("\nEnter your question? : ")
-
-    if question == "exit":
+    if question.lower() in ("exit", "quit"):
         print("Goodbye!")
         break
-#Here question from user is get stored in conversation variable
-#and sending whole conversation with previous responses to 
-#chatbot.py to get response from model.
+    if not question:
+        continue
 
-    conversation.append(
-        {
-        "role": "user", 
-        "content": question
-        }
-    )
+    # Store the user's question in the conversation.
+    conversation.append({"role": "user", "content": question})
+    conversation = trim_history(conversation, MAX_HISTORY)
 
-#You get the response from model and store it in 
-#response variable.
-
-
-    response = chat(conversation)
-    for chunk in response:
+    # Stream the answer chunk by chunk and build the full response.
+    # Reset for every turn so each answer is stored on its own.
+    assistant_response = ""
+    for chunk in chat(conversation):
         print(chunk.message.content, end="", flush=True)
         assistant_response += chunk.message.content
+    print()
 
-#Final response is stored in conversation variable to 
-#keep track of the whole conversation.
-
-    conversation.append(
-        {
-        "role": "assistant", 
-        "content": assistant_response
-        }
-    )
+    # Store the final answer so the model keeps track of the conversation.
+    conversation.append({"role": "assistant", "content": assistant_response})
